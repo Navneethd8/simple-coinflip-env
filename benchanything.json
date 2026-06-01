@@ -1,0 +1,43 @@
+{
+  "id": "simple-coinflip",
+  "adapter": "adapter.py",
+  "name": "Simple Coinflip",
+  "description": "A minimal seeded one-step environment where the agent guesses heads or tails.",
+  "binding_vow": {
+    "version": "1.0.0",
+    "tier": "tier1",
+    "description": "Each episode samples a deterministic coin flip from the episode seed. The agent responds once with heads or tails.",
+    "observation_space": {
+      "type": "json",
+      "description": "{ \"task\": string, \"seed\": number, \"instructions\": string }"
+    },
+    "action_space": {
+      "type": "text",
+      "description": "One token: heads or tails."
+    },
+    "reward": {
+      "type": "scalar",
+      "range": { "low": -1.0, "high": 1.0 },
+      "description": "+1.0 for correct guess, -1.0 for incorrect or invalid guess."
+    },
+    "episode": {
+      "max_steps": 1,
+      "deterministic_reset": true,
+      "supports_seed": true,
+      "parallel_episodes": 1,
+      "observability": "full"
+    },
+    "techniques": []
+  },
+  "scoring": {
+    "primary_metric": "average_reward",
+    "higher_is_better": true,
+    "metrics": [
+      {
+        "name": "average_reward",
+        "type": "episode_reward",
+        "aggregation": "mean"
+      }
+    ]
+  }
+}
